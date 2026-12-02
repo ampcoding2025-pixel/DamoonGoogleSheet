@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دامون — PLIST کمپرسور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-col-right">
+        <a class="site-logo" href="./index.html" aria-label="دامون هایپرصنعت">
+          <img src="./assets/damoon-logo.webp" width="133" height="30" alt="دامون هایپرصنعت" />
+        </a>
+        <div class="header-search-form">
+          <form action="./index.html" method="get" role="search">
+            <input type="text" name="s" id="plistSearch" placeholder="جستجو " autocomplete="off" />
+            <span class="header-search-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="19" fill="none" viewBox="0 0 18 19"><path stroke="#707EAE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.125 13.375 16.5 16.75"/><path stroke="#707EAE" stroke-linejoin="round" stroke-width="1.5" d="M15 8.5a6.75 6.75 0 1 0-13.5 0 6.75 6.75 0 0 0 13.5 0Z"/></svg>
+            </span>
+          </form>
+        </div>
+      </div>
+      <div class="header-col-left">
+        <a class="header-offer" href="./index.html">
+          <div class="header-offer-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 22 22"><path stroke="currentColor" stroke-width="1.5" d="M6.692 18.866c.59 0 .886 0 1.155.1q.057.021.111.046c.261.12.47.328.888.746.962.962 1.443 1.443 2.034 1.488q.12.009.24 0c.591-.045 1.072-.526 2.034-1.488.418-.418.627-.626.888-.746q.054-.025.11-.046c.27-.1.565-.1 1.156-.1h.11c1.507 0 2.261 0 2.73-.468s.468-1.223.468-2.73v-.11c0-.59 0-.886.1-1.155q.021-.057.046-.111c.12-.261.328-.47.746-.888.962-.962 1.443-1.443 1.488-2.034q.009-.12 0-.24c-.045-.591-.526-1.072-1.488-2.034-.418-.418-.626-.627-.746-.888a2 2 0 0 1-.046-.11c-.1-.27-.1-.565-.1-1.156v-.11c0-1.507 0-2.261-.468-2.73s-1.223-.468-2.73-.468h-.11c-.59 0-.886 0-1.155-.1a2 2 0 0 1-.111-.046c-.261-.12-.47-.328-.888-.746-.962-.962-1.443-1.443-2.034-1.488a2 2 0 0 0-.24 0c-.591.045-1.072.526-2.034 1.488-.418.418-.627.627-.888.746a2 2 0 0 1-.11.046c-.27.1-.565.1-1.156.1h-.11c-1.507 0-2.261 0-2.73.468s-.468 1.223-.468 2.73v.11c0 .59 0 .886-.1 1.155q-.022.057-.046.111c-.12.261-.328.47-.746.888-.962.962-1.443 1.443-1.488 2.034a2 2 0 0 0 0 .24c.045.591.526 1.072 1.488 2.034.418.418.627.627.746.888q.025.054.046.11c.1.27.1.565.1 1.156v.11c0 1.507 0 2.261.468 2.73s1.223.468 2.73.468z"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m14 8.25-6 6"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 14.25h-.01m-5.98-6H8"/></svg>
+          </div>
+          <div class="header-offer-text">
+            <div class="sub">تخفیفات ویژه</div>
+            <div class="title">از دامون ارزان بخر</div>
+          </div>
+        </a>
+        <div class="header-actions">
+          <div class="head-cart">
+            <a class="head-cart-btn" href="./index.html" title="PLIST">
+              <span class="head-cart-badge">0</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="23" fill="none" viewBox="0 0 22 23"><path stroke="#2B3674" stroke-width="1.5" d="m2.062 14.443.365-2.071c.432-2.448.647-3.672 1.502-4.397s2.083-.725 4.538-.725h5.066c2.455 0 3.683 0 4.538.725s1.07 1.949 1.502 4.397l.365 2.071c.598 3.388.896 5.082-.023 6.195-.92 1.112-2.62 1.112-6.017 1.112H8.102c-3.398 0-5.097 0-6.017-1.113s-.62-2.806-.023-6.194ZM6.5 7.25l.168-2.014a4.347 4.347 0 0 1 8.664 0L15.5 7.25"/><path stroke="#2B3674" stroke-linecap="round" stroke-width="1.5" d="M14 10.25c-.13 1.413-1.434 2.5-3 2.5s-2.87-1.087-3-2.5"/></svg>
+            </a>
+          </div>
+          <button type="button" class="head-wishlist" title="علاقه‌مندی" aria-label="علاقه‌مندی">
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 18 16"><path stroke="#2B3674" stroke-linecap="round" stroke-width="1.5" d="M14.597 1.996c-2.011-1.234-3.767-.737-4.821.055-.433.325-.649.487-.776.487s-.343-.162-.776-.487c-1.054-.792-2.81-1.29-4.82-.055-2.64 1.619-3.238 6.96 2.85 11.467 1.16.858 1.74 1.287 2.746 1.287s1.586-.43 2.745-1.287c6.089-4.507 5.491-9.848 2.852-11.467Z"/></svg>
+          </button>
+          <div class="head-account">
+            <button type="button" class="head-account-btn" aria-label="حساب کاربری">
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" fill="none" viewBox="0 0 20 22"><path stroke="#2B3674" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.578 14.732c-1.415.842-5.125 2.562-2.865 4.715 1.103 1.051 2.332 1.803 3.878 1.803h8.818c1.545 0 2.775-.752 3.878-1.803 2.26-2.153-1.45-3.873-2.865-4.715a10.66 10.66 0 0 0-10.844 0"/><path stroke="#2B3674" stroke-width="1.5" d="M14.5 5.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg>
+              </span>
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2A75BB" viewBox="0 0 16 16"><path fill="currentColor" d="M5.196 6.136a.75.75 0 1 0-1.06 1.061l1.06-1.06zM8 10l-.53.53a.75.75 0 0 0 1.06 0zm3.864-2.803a.75.75 0 0 0-1.06-1.06zm-7.727 0L7.47 10.53l1.06-1.06-3.333-3.334zM8.53 10.53l3.333-3.333-1.06-1.06L7.468 9.47l1.06 1.06z"/></svg>
+              </span>
+            </button>
+            <div class="head-account-menu">
+              <ul>
+                <li><a href="./admin.html">حساب کاربری</a></li>
+                <li><a href="./index.html">PLIST</a></li>
+                <li><a href="./admin.html">پنل مدیریت</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <p class="brand-kicker">خانه = PLIST_Compressor</p>
+          <h1 id="pageTitle">لیست قیمت کمپرسور</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <button type="button" class="btn ghost hidden" id="backBtn">بازگشت</button>
+        <span class="pill" id="domainPill">کمپرسور</span>
+        <span class="pill muted" id="progressPill"></span>
+      </div>
+    </header>
+
+    <!-- VIEW: home PLIST -->
+    <section id="viewHome" class="view"></section>
+
+    <!-- VIEW: family SKU PLIST -->
+    <section id="viewFamily" class="view hidden"></section>
+
+    <!-- VIEW: product stepper + supplier compare -->
+    <section id="viewProduct" class="view hidden">
+      <div class="product-layout">
+        <aside class="step-rail" id="stepRail" aria-label="مراحل"></aside>
+        <div class="product-main">
+          <section class="workspace">
+            <div class="role-banner" id="roleBanner"></div>
+            <div class="step-guidance" id="stepGuidance"></div>
+            <div class="step-panel" id="stepPanel"></div>
+            <footer class="step-nav">
+              <button type="button" class="btn ghost" id="prevBtn">قبلی</button>
+              <button type="button" class="btn primary" id="nextBtn">بعدی</button>
+            </footer>
+          </section>
+          <section class="compare-dock" id="compareDock">
+            <div class="sheet-dock-head">
+              <div>
+                <h2>مقایسه استعلام تأمین‌کنندگان</h2>
+                <p>فلش هر ردیف را باز کنید تا L / D- / T / P همان استعلام را ببینید</p>
+              </div>
+            </div>
+            <div id="compareTableHost"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./js/header.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

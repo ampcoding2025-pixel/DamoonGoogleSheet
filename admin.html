@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دامون — پنل مدیریت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/header.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body class="admin-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-col-right">
+        <a class="site-logo" href="./admin.html" aria-label="دامون هایپرصنعت">
+          <img src="./assets/damoon-logo.webp" width="133" height="30" alt="دامون هایپرصنعت" />
+        </a>
+        <div class="header-search-form">
+          <form action="./admin.html" method="get" role="search">
+            <input type="text" name="s" placeholder="جستجو " autocomplete="off" />
+            <span class="header-search-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="19" fill="none" viewBox="0 0 18 19"><path stroke="#707EAE" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.125 13.375 16.5 16.75"/><path stroke="#707EAE" stroke-linejoin="round" stroke-width="1.5" d="M15 8.5a6.75 6.75 0 1 0-13.5 0 6.75 6.75 0 0 0 13.5 0Z"/></svg>
+            </span>
+          </form>
+        </div>
+      </div>
+      <div class="header-col-left">
+        <a class="header-offer" href="./index.html" hidden>
+          <div class="header-offer-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 22 22"><path stroke="currentColor" stroke-width="1.5" d="M6.692 18.866c.59 0 .886 0 1.155.1q.057.021.111.046c.261.12.47.328.888.746.962.962 1.443 1.443 2.034 1.488q.12.009.24 0c.591-.045 1.072-.526 2.034-1.488.418-.418.627-.626.888-.746q.054-.025.11-.046c.27-.1.565-.1 1.156-.1h.11c1.507 0 2.261 0 2.73-.468s.468-1.223.468-2.73v-.11c0-.59 0-.886.1-1.155q.021-.057.046-.111c.12-.261.328-.47.746-.888.962-.962 1.443-1.443 1.488-2.034q.009-.12 0-.24c-.045-.591-.526-1.072-1.488-2.034-.418-.418-.626-.627-.746-.888a2 2 0 0 1-.046-.11c-.1-.27-.1-.565-.1-1.156v-.11c0-1.507 0-2.261-.468-2.73s-1.223-.468-2.73-.468h-.11c-.59 0-.886 0-1.155-.1a2 2 0 0 1-.111-.046c-.261-.12-.47-.328-.888-.746-.962-.962-1.443-1.443-2.034-1.488a2 2 0 0 0-.24 0c-.591.045-1.072.526-2.034 1.488-.418.418-.627.627-.888.746a2 2 0 0 1-.11.046c-.27.1-.565.1-1.156.1h-.11c-1.507 0-2.261 0-2.73.468s-.468 1.223-.468 2.73v.11c0 .59 0 .886-.1 1.155q-.022.057-.046.111c-.12.261-.328.47-.746.888-.962.962-1.443 1.443-1.488 2.034a2 2 0 0 0 0 .24c.045.591.526 1.072 1.488 2.034.418.418.627.627.746.888q.025.054.046.11c.1.27.1.565.1 1.156v.11c0 1.507 0 2.261.468 2.73s1.223.468 2.73.468z"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m14 8.25-6 6"/><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 14.25h-.01m-5.98-6H8"/></svg>
+          </div>
+          <div class="header-offer-text">
+            <div class="sub">تخفیفات ویژه</div>
+            <div class="title">از دامون ارزان بخر</div>
+          </div>
+        </a>
+        <div class="header-actions">
+          <div class="head-cart" hidden>
+            <a class="head-cart-btn" href="./index.html" title="PLIST / سبد">
+              <span class="head-cart-badge">0</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="23" fill="none" viewBox="0 0 22 23"><path stroke="#2B3674" stroke-width="1.5" d="m2.062 14.443.365-2.071c.432-2.448.647-3.672 1.502-4.397s2.083-.725 4.538-.725h5.066c2.455 0 3.683 0 4.538.725s1.07 1.949 1.502 4.397l.365 2.071c.598 3.388.896 5.082-.023 6.195-.92 1.112-2.62 1.112-6.017 1.112H8.102c-3.398 0-5.097 0-6.017-1.113s-.62-2.806-.023-6.194ZM6.5 7.25l.168-2.014a4.347 4.347 0 0 1 8.664 0L15.5 7.25"/><path stroke="#2B3674" stroke-linecap="round" stroke-width="1.5" d="M14 10.25c-.13 1.413-1.434 2.5-3 2.5s-2.87-1.087-3-2.5"/></svg>
+            </a>
+          </div>
+          <button type="button" class="head-wishlist" title="علاقه‌مندی" aria-label="علاقه‌مندی" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" fill="none" viewBox="0 0 18 16"><path stroke="#2B3674" stroke-linecap="round" stroke-width="1.5" d="M14.597 1.996c-2.011-1.234-3.767-.737-4.821.055-.433.325-.649.487-.776.487s-.343-.162-.776-.487c-1.054-.792-2.81-1.29-4.82-.055-2.64 1.619-3.238 6.96 2.85 11.467 1.16.858 1.74 1.287 2.746 1.287s1.586-.43 2.745-1.287c6.089-4.507 5.491-9.848 2.852-11.467Z"/></svg>
+          </button>
+          <div class="head-account">
+            <button type="button" class="head-account-btn" aria-label="حساب کاربری">
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" fill="none" viewBox="0 0 20 22"><path stroke="#2B3674" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.578 14.732c-1.415.842-5.125 2.562-2.865 4.715 1.103 1.051 2.332 1.803 3.878 1.803h8.818c1.545 0 2.775-.752 3.878-1.803 2.26-2.153-1.45-3.873-2.865-4.715a10.66 10.66 0 0 0-10.844 0"/><path stroke="#2B3674" stroke-width="1.5" d="M14.5 5.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z"/></svg>
+              </span>
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#2A75BB" viewBox="0 0 16 16"><path fill="currentColor" d="M5.196 6.136a.75.75 0 1 0-1.06 1.061l1.06-1.06zM8 10l-.53.53a.75.75 0 0 0 1.06 0zm3.864-2.803a.75.75 0 0 0-1.06-1.06zm-7.727 0L7.47 10.53l1.06-1.06-3.333-3.334zM8.53 10.53l3.333-3.333-1.06-1.06L7.468 9.47l1.06 1.06z"/></svg>
+              </span>
+            </button>
+            <div class="head-account-menu">
+              <ul>
+                <li><a href="./admin.html">حساب کاربری</a></li>
+                <li><a href="./index.html">PLIST</a></li>
+                <li><a href="./admin.html">پنل مدیریت</a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="header-proforma-btn" href="/page/proforma-invoice/" aria-label="صدور پیش فاکتور">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="19" fill="none" viewBox="0 0 18 19" stroke="#fff" aria-hidden="true"><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="m12.33 16.26.415-.517c.364-.455 1.136-.418 1.444.069.37.585 1.283.469 1.536-.07.013-.028-.02.042.008-.2.029-.242.017-.298-.007-.408l-1.442-6.81c-.362-1.713-.543-2.568-1.167-3.071s-1.503-.503-3.263-.503H8.146c-1.76 0-2.64 0-3.263.503s-.805 1.358-1.167 3.07l-1.443 6.81c-.023.111-.035.167-.007.409s-.004.172.009.2c.253.539 1.166.655 1.536.07.308-.487 1.08-.524 1.444-.069l.415.518c.521.652 1.611.652 2.133 0l.065-.082c.554-.692 1.71-.692 2.264 0l.065.082c.522.652 1.612.652 2.134 0Z"></path><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M1.863 7.375c-.44-.456-.357-1.043-.357-2.511s0-2.202.44-2.658c.438-.456 1.145-.456 2.558-.456h8.992c1.413 0 2.12 0 2.559.456s.439 1.19.439 2.658.082 2.055-.357 2.511"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7.75H6.75M10.5 10.75H6"></path></svg>
+            <span class="header-proforma-label">صدور پیش فاکتور</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-page-main">
+    <div class="admin-container">
+      <aside class="profile-side" aria-label="منوی مدیریت">
+        <div class="profile-avatar">
+          <div class="profile-avatar-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"></circle><path d="M5 20.5c.6-3.5 3.4-5.5 7-5.5s6.4 2 7 5.5"></path></svg>
+          </div>
+          <div class="profile-avatar-meta min-w-0">
+            <div class="eyebrow">هایپرصنعت</div>
+            <div class="title">پنل مدیریت دامون</div>
+            <div class="sub">پشتیبان جریان تولید</div>
+          </div>
+        </div>
+        <nav class="profile-menu" id="adminNav"></nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="profile-side profile-side-mobile">
+          <div class="profile-avatar">
+            <div class="profile-avatar-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4"></circle><path d="M5 20.5c.6-3.5 3.4-5.5 7-5.5s6.4 2 7 5.5"></path></svg>
+            </div>
+            <div class="profile-avatar-meta">
+              <div class="eyebrow">هایپرصنعت</div>
+              <div class="title">پنل مدیریت دامون</div>
+            </div>
+          </div>
+          <nav class="profile-menu" id="adminNavMobile"></nav>
+        </div>
+
+        <section class="admin-stats" id="adminStats"></section>
+        <section id="adminPanel"></section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="modalTitle">فرم</h2>
+        <button type="button" class="btn ghost" id="modalClose">بستن</button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+      <div class="modal-foot">
+        <button type="button" class="btn ghost" id="modalCancel">انصراف</button>
+        <button type="submit" form="modalForm" class="btn primary">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="treeModalBackdrop">
+    <div class="modal modal-wide tree-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="treeModalTitle">درخت دسته‌بندی</h2>
+        <button type="button" class="btn ghost" id="treeModalClose">بستن</button>
+      </div>
+      <div class="modal-body" id="treeModalBody"></div>
+    </div>
+  </div>
+
+  <script src="./js/header.js"></script>
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
