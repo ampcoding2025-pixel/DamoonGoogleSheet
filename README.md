@@ -1,30 +1,37 @@
-# علیپور — گردش‌کار تعریف محصول
+# Damoon / Alipoor — catalog workflow
 
-نمونهٔ UI/UX بیرون‌به‌درون برای جایگزینی گوگل‌شیت.
+Separated **frontend** (Next.js CSR) and **backend** (Express + PostgreSQL).
 
-## اجرا
+## Layout
 
-فایل `index.html` را در مرورگر باز کنید (نیازی به Node نیست).
-
-یا از پوشهٔ پروژه:
-
-```powershell
-start index.html
+```
+alipoor-workflow/
+  frontend/          # Next.js app (admin home on :3000)
+    legacy/          # old static HTML/JS (archived)
+  backend/           # Express API (:3001) + db/ + embedded Postgres
+  tools/             # portable Node.js
+  start-db.ps1
+  start-api.ps1
+  start-web.ps1
 ```
 
-## مقایسه شیت‌ها
+## Run (local)
 
-| | `MT دانفوس` (کمپرسور) | `Total_Goods` (حفاظتی) |
-|---|---|---|
-| نقش | جدول SKU یک خانواده | کاتالوگ مادر چند دسته |
-| هسته مشترک | کد، نام، واحد، موجودی، قیمت، L/D/T/P، خرید | همان |
-| تأمین‌کننده | ستون‌های نام‌دار (آسه، صابکوتک) | اسلات ثابت ۲ و ۳ |
-| هایِرَکی | در نام تب | ۵ ستون ثابت |
-| مشخصات | مکش، دهش، روغن، فاز، توان… | آمپر، قدرت قطع، تیپ… |
+```powershell
+.\start-db.ps1    # terminal 1 — keep open
+.\start-api.ps1   # terminal 2
+.\start-web.ps1   # terminal 3
+```
 
-## چه چیزی حل شده؟
+## Share on LAN
 
-- **Schema-driven**: نوع محصول + مشخصاتش در UI تعریف می‌شود — محصول ناشناخته بدون تغییر کد
-- استپر با **نقش بالای هر مرحله**
-- **هایِرَکی نامحدود** و **تأمین‌کننده نامحدود**
-- **پیش‌نمایش جدول شبیه گوگل‌شیت** برای کنترل تکمیل
+```powershell
+.\start-share.ps1
+```
+
+Approve the Windows Firewall UAC prompt if shown. Share **one** URL (UI proxies `/api`):
+
+- Wi‑Fi example: `http://192.168.247.105:3000`
+- Ethernet example: `http://192.168.225.196:3000`
+
+Devices must be on the same network. Keep the DB/API/UI processes running while sharing.
