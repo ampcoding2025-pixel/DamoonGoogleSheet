@@ -1,0 +1,27 @@
+{
+  "name": "alipoor-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node scripts/init-db.js",
+    "db:seed": "node scripts/seed.js",
+    "db:embedded": "node scripts/start-embedded-pg.js",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:import": "node src/importers/runImport.js",
+    "db:migrate-sheets": "prisma generate && prisma db push --force-reset && node src/importers/runImport.js"
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^16.4.7",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "prisma": "5.22.0"
+  }
+}

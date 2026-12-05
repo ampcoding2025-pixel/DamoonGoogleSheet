@@ -1,0 +1,279 @@
+// Code-first catalog model derived from Google Sheets:
+// PLIST_Compressor, PLIST_Protective, family detail sheets (e.g. MT دانفوس), Total_Goods
+// External: Sepidar (stock), Google Sheets API (optional live sync)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE: migrate/push replaces previous hand-written SQL tables.
+
+// ---------- Lookups ----------
+
+model Domain {
+  id         String     @id @default(cuid())
+  code       String     @default("")
+  title      String     @unique
+  categories Category[]
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  @@map("domains")
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  note      String    @default("")
+  active    Boolean   @default(true)
+  products  Product[]
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  @@map("brands")
+}
+
+model Unit {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("units")
+}
+
+model PaymentTerm {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("payment_terms")
+}
+
+model Supplier {
+  id              String     @id @default(cuid())
+  name            String     @unique
+  contact         String     @default("")
+  paymentDefault  String     @default("نقدی") @map("payment_default")
+  note            String     @default("")
+  active          Boolean    @default(true)
+  inquiries       Inquiry[]
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  @@map("suppliers")
+}
+
+// ---------- Product types (dynamic attributes per family/type) ----------
+
+model ProductType {
+  id                 String                 @id @default(cuid())
+  name               String
+  source             String                 @default("sheet")
+  hierarchyDefaults  Json                   @default("[]") @map("hierarchy_defaults")
+  attributes         ProductTypeAttribute[]
+  products           Product[]
+  skuSheets          SkuSheet[]
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+
+  @@map("product_types")
+}
+
+model ProductTypeAttribute {
+  id        String      @id @default(cuid())
+  typeId    String      @map("type_id")
+  type      ProductType @relation(fields: [typeId], references: [id], onDelete: Cascade)
+  attrKey   String      @map("attr_key")
+  label     String
+  dataType  String      @default("text") @map("data_type")
+  sortOrder Int         @default(0) @map("sort_order")
+
+  @@unique([typeId, attrKey])
+  @@map("product_type_attributes")
+}
+
+// ---------- PLIST hierarchy ----------
+// Domain → Category (PLIST group) → CategoryNode tree (families = leaves)
+
+model Category {
+  id        String          @id @default(cuid())
+  domainId  String?         @map("domain_id")
+  domain    Domain?         @relation(fields: [domainId], references: [id], onDelete: SetNull)
+  domainTitle String        @default("کمپرسور") @map("domain_title")
+  code      String          @default("")
+  title     String
+  discount  String          @default("")
+  active    Boolean         @default(true)
+  sortOrder Int             @default(0) @map("sort_order")
+  sourceSheet String        @default("PLIST_Compressor") @map("source_sheet")
+  nodes     CategoryNode[]
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+
+  @@index([sourceSheet])
+  @@map("categories")
+}
+
+model CategoryNode {
+  id            String         @id @default(cuid())
+  categoryId    String         @map("category_id")
+  category      Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  parentId      String?        @map("parent_id")
+  parent        CategoryNode?  @relation("NodeTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children      CategoryNode[] @relation("NodeTree")
+  code          String         @default("")
+  name          String
+  discount      String         @default("")
+  increaseL     String         @default("") @map("increase_l")
+  valueAddT     String         @default("") @map("value_add_t")
+  paymentP      String         @default("نقدی") @map("payment_p")
+  bestSupplier  String         @default("") @map("best_supplier")
+  skuSheetKey   String?        @map("sku_sheet")
+  skuSheet      SkuSheet?      @relation(fields: [skuSheetKey], references: [id], onDelete: SetNull)
+  active        Boolean        @default(true)
+  sortOrder     Int            @default(0) @map("sort_order")
+  updatedLabel  String         @default("") @map("updated_label")
+  products      Product[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@index([categoryId])
+  @@index([parentId])
+  @@index([code])
+  @@map("category_nodes")
+}
+
+model SkuSheet {
+  id            String         @id
+  familyCode    String         @default("") @map("family_code")
+  familyTitle   String         @default("") @map("family_title")
+  productTypeId String?        @map("product_type_id")
+  productType   ProductType?   @relation(fields: [productTypeId], references: [id], onDelete: SetNull)
+  sourceFile    String         @default("") @map("source_file")
+  products      Product[]
+  nodes         CategoryNode[]
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+
+  @@map("sku_sheets")
+}
+
+// ---------- Products & supplier inquiries ----------
+
+model Product {
+  id              String         @id @default(cuid())
+  code            String         @unique
+  title           String         @default("")
+  sheetId         String?        @map("sheet_id")
+  sheet           SkuSheet?      @relation(fields: [sheetId], references: [id], onDelete: SetNull)
+  categoryNodeId  String?        @map("category_node_id")
+  categoryNode    CategoryNode?  @relation(fields: [categoryNodeId], references: [id], onDelete: SetNull)
+  productTypeId   String?        @map("product_type_id")
+  productType     ProductType?   @relation(fields: [productTypeId], references: [id], onDelete: SetNull)
+  unitId          String?        @map("unit_id")
+  unit            Unit?          @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  unitName        String         @default("دستگاه") @map("unit_name")
+  brandId         String?        @map("brand_id")
+  brand           Brand?         @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  brandName       String         @default("") @map("brand_name")
+  partNumber      String         @default("") @map("part_number")
+  stock           String         @default("0")
+  stockSource     String         @default("sheet") @map("stock_source") // sheet | sepidar
+  listPrice       Decimal        @default(0) @map("list_price") @db.Decimal(18, 0)
+  increaseL       String         @default("") @map("increase_l")
+  decreaseD       String         @default("") @map("decrease_d")
+  valueAddT       String         @default("") @map("value_add_t")
+  coefficientT    String         @default("") @map("coefficient_t")
+  paymentP        String         @default("نقدی") @map("payment_p")
+  attrs           Json           @default("{}")
+  hierarchy       Json           @default("{}") // { domain, category, group, ... }
+  links           Json           @default("{}") // product/catalog/image urls
+  dimensions      Json           @default("{}")
+  rowNumber       Int?           @map("row_number")
+  inquiries       Inquiry[]
+  substitutes     ProductSubstitute[] @relation("ProductSubs")
+  substituteOf    ProductSubstitute[] @relation("SubTargets")
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  @@index([sheetId])
+  @@index([categoryNodeId])
+  @@index([brandName])
+  @@map("products")
+}
+
+model Inquiry {
+  id            String    @id @default(cuid())
+  productId     String    @map("product_id")
+  product       Product   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  supplierId    String?   @map("supplier_id")
+  supplier      Supplier? @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  supplierName  String    @default("") @map("supplier_name")
+  listPrice     Decimal   @default(0) @map("list_price") @db.Decimal(18, 0)
+  buyPrice      Decimal   @default(0) @map("buy_price") @db.Decimal(18, 0)
+  increaseL     String    @default("") @map("increase_l")
+  decreaseD     String    @default("") @map("decrease_d")
+  valueAddT     String    @default("") @map("value_add_t")
+  paymentP      String    @default("نقدی") @map("payment_p")
+  note          String    @default("")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@index([productId])
+  @@index([supplierName])
+  @@map("inquiries")
+}
+
+model ProductSubstitute {
+  id              String  @id @default(cuid())
+  productId       String  @map("product_id")
+  product         Product @relation("ProductSubs", fields: [productId], references: [id], onDelete: Cascade)
+  substituteCode  String  @map("substitute_code")
+  substituteId    String? @map("substitute_id")
+  substitute      Product? @relation("SubTargets", fields: [substituteId], references: [id], onDelete: SetNull)
+  sortOrder       Int     @default(0) @map("sort_order")
+
+  @@index([productId])
+  @@map("product_substitutes")
+}
+
+// ---------- External systems (Google Sheets / Sepidar / custom APIs) ----------
+
+model ExternalConnection {
+  id          String   @id @default(cuid())
+  provider    String   // google_sheets | sepidar | custom_http
+  name        String
+  enabled     Boolean  @default(false)
+  /// Non-secret config: spreadsheetId, baseUrl, endpoints, field maps
+  config      Json     @default("{}")
+  /// Secret refs only (never commit real tokens) — filled via env / admin
+  secretsRef  String   @default("") @map("secrets_ref")
+  lastSyncAt  DateTime? @map("last_sync_at")
+  lastStatus  String    @default("") @map("last_status")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  syncLogs    SyncLog[]
+
+  @@unique([provider, name])
+  @@map("external_connections")
+}
+
+model SyncLog {
+  id             String             @id @default(cuid())
+  connectionId   String             @map("connection_id")
+  connection     ExternalConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  direction      String             // pull | push
+  entity         String             @default("")
+  ok             Boolean            @default(false)
+  message        String             @default("")
+  payload        Json               @default("{}")
+  createdAt      DateTime           @default(now()) @map("created_at")
+
+  @@index([connectionId])
+  @@map("sync_logs")
+}
