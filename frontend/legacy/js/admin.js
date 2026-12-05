@@ -13,6 +13,7 @@ import {
   getSkuSheets,
   getTreePathNodes,
   hierarchyLevelLabel,
+  isApiOnline,
   listBrands,
   listCategories,
   listFamilies,
@@ -23,6 +24,7 @@ import {
   listTreeNodes,
   listUnits,
   setCategoryMeta,
+  storeReady,
   upsertBrand,
   upsertCategory,
   upsertFamily,
@@ -1252,4 +1254,8 @@ document.addEventListener("click", () => {
   document.querySelectorAll(".settings-menu.open").forEach((m) => m.classList.remove("open"));
 });
 
-render();
+storeReady.then(() => {
+  if (isApiOnline()) console.info("[admin] catalog from PostgreSQL API");
+  render();
+});
+window.addEventListener("catalog:changed", () => render());

@@ -4,7 +4,7 @@ import {
   parseMoney,
   pickBestInquiry,
 } from "./data.js";
-import { listCategories, getSkuSheets } from "./store.js";
+import { listCategories, getSkuSheets, storeReady, isApiOnline } from "./store.js";
 
 const state = {
   view: "home", // home | family | product
@@ -615,4 +615,12 @@ function goBack() {
 }
 
 document.getElementById("backBtn").addEventListener("click", goBack);
-renderHome();
+
+storeReady.then(() => {
+  if (isApiOnline()) console.info("[app] catalog from PostgreSQL API");
+  renderHome();
+});
+window.addEventListener("catalog:changed", () => {
+  if (state.view === "home") renderHome();
+  else if (state.view === "family") renderFamily();
+});
