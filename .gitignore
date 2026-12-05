@@ -1,0 +1,15 @@
+node_modules/
+backend/node_modules/
+backend/.pgdata/
+backend/.env
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/skills-lock.json
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+tools/node.zip
+tools/node-v*/
+*.log
+.DS_Store
